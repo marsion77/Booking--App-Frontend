@@ -28,7 +28,7 @@ export default function AdminOrganizers() {
       const organizerData = res.data.data;
       if (organizerData.emailSent === false) {
         toast.success('Organizer created, but email failed to send.');
-        alert(`Email delivery failed due to server config. Please copy and share this invitation link with the organizer manually:\n\n${organizerData.invitationLink}`);
+        alert(`Email delivery failed! Reason:\n${organizerData.emailError || 'Unknown Error'}\n\nPlease copy and share this invitation link with the organizer manually:\n\n${organizerData.invitationLink}`);
       } else {
         toast.success('Organizer created! Invitation email sent.');
       }
