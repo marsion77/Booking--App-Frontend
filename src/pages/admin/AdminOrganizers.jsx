@@ -24,8 +24,14 @@ export default function AdminOrganizers() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      await createOrganizer(form);
-      toast.success('Organizer created! Invitation email sent.');
+      const res = await createOrganizer(form);
+      const organizerData = res.data.data;
+      if (organizerData.emailSent === false) {
+        toast.success('Organizer created, but email failed to send.');
+        alert(`Email delivery failed due to server config. Please copy and share this invitation link with the organizer manually:\n\n${organizerData.invitationLink}`);
+      } else {
+        toast.success('Organizer created! Invitation email sent.');
+      }
       setShowModal(false);
       setForm({ name: '', email: '' });
       fetchOrganizers();
